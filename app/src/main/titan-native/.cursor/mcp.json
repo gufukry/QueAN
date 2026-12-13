@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "persistent-chat": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\Administrator\\.cursor-loop\\bridge.js",
+        "--workspace=c:\\Users\\Administrator\\Desktop\\白细胞项目源码\\白细胞项目\\app\\src\\main\\titan-native"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "wait_for_user_input",
+        "init_conversation",
+        "merge_conversation",
+        "select_conversation"
+      ]
+    }
+  }
+}

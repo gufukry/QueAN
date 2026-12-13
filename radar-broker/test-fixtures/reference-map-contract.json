@@ -1,0 +1,216 @@
+{
+  "source": "reference-host export captured 2026-10-11",
+  "archiveSha256": "acd114bddd5a0fa7c655cfd87fe48c41eb0f0f666ba45817a63a846b29defb9a",
+  "maps": [
+    {
+      "id": 1,
+      "code": "Ascent",
+      "referenceCode": "Ascent",
+      "asset": "/maps/Ascent_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "135285b667664ae0cdd640ad68f480cf2d435aaa46382e47df352c4df525383b",
+      "transform": {
+        "xMin": -6110,
+        "xMax": 8185,
+        "yMin": -11660,
+        "yMax": 2635,
+        "rot": 0
+      }
+    },
+    {
+      "id": 2,
+      "code": "Duality",
+      "referenceCode": "Duality",
+      "asset": "/maps/Bind_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "b33c2bc75eb9885d280eefdcd7bbf3139909b56571515ec506381e0791d329bb",
+      "transform": {
+        "xMin": -560,
+        "xMax": 16240,
+        "yMin": -9680,
+        "yMax": 7120,
+        "rot": 90
+      }
+    },
+    {
+      "id": 3,
+      "code": "Port",
+      "referenceCode": "Port",
+      "asset": "/maps/Icebox_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "6c0de2dd45302edefe9a8cc2d66dac86ab9d9332dc7921d7c1e4d682e3983f8d",
+      "transform": {
+        "xMin": -9605,
+        "xMax": 4185,
+        "yMin": -6345,
+        "yMax": 7445,
+        "rot": 180
+      }
+    },
+    {
+      "id": 4,
+      "code": "Triad",
+      "referenceCode": "Triad",
+      "asset": "/maps/Haven_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "c401cfadd128320e517e14993b5b3ac92b92f3d2479d7694640c2abadf255426",
+      "transform": {
+        "xMin": -4735,
+        "xMax": 8525,
+        "yMin": -14530,
+        "yMax": -1320,
+        "rot": 0
+      }
+    },
+    {
+      "id": 5,
+      "code": "Bonsai",
+      "referenceCode": "Bonsai",
+      "asset": "/maps/Split_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "2a5433176d9f323750cb11c8237665dfeb1f7140f61b51bd9b3ac1bca9244508",
+      "transform": {
+        "xMin": -3850,
+        "xMax": 8875,
+        "yMin": -10770,
+        "yMax": 1955,
+        "rot": 0
+      }
+    },
+    {
+      "id": 6,
+      "code": "Foxtrot",
+      "referenceCode": "Foxtrot",
+      "asset": "/maps/Breeze_minimap.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "39f7b35cebda37d911fd32cf9a8897186dcfab20db94aa833c19dee3b02486c9",
+      "transform": {
+        "xMin": -2370,
+        "xMax": 11915,
+        "yMin": -6670,
+        "yMax": 7620,
+        "rot": 90
+      }
+    },
+    {
+      "id": 7,
+      "code": "Canyon",
+      "referenceCode": "Canyon",
+      "asset": "/maps/Fracture_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "b8280ba5e696540640bc46da3427e8143283e348c8f5a45b791dc11ec46dd9be",
+      "transform": {
+        "xMin": 2075,
+        "xMax": 14800,
+        "yMin": -7130,
+        "yMax": 5620,
+        "rot": 90
+      }
+    },
+    {
+      "id": 8,
+      "code": "Rook",
+      "referenceCode": "Rook",
+      "asset": "/maps/Corrode_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "ac6f405b0c46a64074123dfdd9eb220461e6e8aa465ad7bd991ac854f0976d7a",
+      "transform": {
+        "xMin": -6900,
+        "xMax": 7100,
+        "yMin": -6900,
+        "yMax": 7100,
+        "rot": 0
+      }
+    },
+    {
+      "id": 9,
+      "code": "Pitt",
+      "referenceCode": "Pitt",
+      "asset": "/maps/Pearl_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "c1963134a40d819a16f15f9b992a7099744cc30224c1fda99035aeff96eb2b07",
+      "transform": {
+        "xMin": -1010,
+        "xMax": 11715,
+        "yMin": -6160,
+        "yMax": 6565,
+        "rot": 90
+      }
+    },
+    {
+      "id": 10,
+      "code": "Jam",
+      "referenceCode": "Jam",
+      "asset": "/maps/Lotus_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "05670d06dfbf731c1c0cebf5349cb2fdf19e511bd7847543bbe56e2c0f957c8f",
+      "transform": {
+        "xMin": -1050,
+        "xMax": 12545,
+        "yMin": -6210,
+        "yMax": 7385,
+        "rot": 90
+      }
+    },
+    {
+      "id": 11,
+      "code": "Juliett",
+      "referenceCode": "Juliett",
+      "asset": "/maps/Sunset_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "42b18e1e9a8514f688c3faf7686dc48ef480e5146c6f871d8b797d8f0903b350",
+      "transform": {
+        "xMin": -6160,
+        "xMax": 6565,
+        "yMin": -6340,
+        "yMax": 6390,
+        "rot": 90
+      }
+    },
+    {
+      "id": 12,
+      "code": "YouSuiDiKu",
+      "referenceCode": "YouSuiDiKu",
+      "asset": "/maps/Abyss_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "c492c7a9d090e23248433fc080e170e56f10313e5b4e4c0ddc54d62ff54367b6",
+      "transform": {
+        "xMin": -6173,
+        "xMax": 6173,
+        "yMin": -6173,
+        "yMax": 6173,
+        "rot": 0,
+        "imageRot": 90
+      }
+    },
+    {
+      "id": 13,
+      "code": "Plummet",
+      "referenceCode": "Summit",
+      "asset": "/maps/Summit_minimap.png",
+      "width": 2048,
+      "height": 2048,
+      "sha256": "94b2e482e147363356678d3c20c5bd5fee934caaafb115a44823393223da9542",
+      "transform": {
+        "xMin": -5402,
+        "xMax": 17011,
+        "yMin": -5341,
+        "yMax": 17466,
+        "rot": 270,
+        "imageRot": 180
+      }
+    }
+  ]
+}

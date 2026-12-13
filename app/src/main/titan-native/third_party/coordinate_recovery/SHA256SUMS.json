@@ -1,0 +1,23 @@
+{
+  "CMakeLists.txt": "4fd4510261155bc28b06fe206743fee6de9f63bab6fe4fac8b774f426dbc1855",
+  "coordinate_filter.hpp": "14c1031bcdf8ff61a1dbe2d844158b5bb54313ae3388fcdea8ea8c88d2770e32",
+  "coordinate_pipeline.hpp": "b879d26ea963183edaae8c10ac7b6f84c2144c2487a6bfd265078d1eb9858add",
+  "coordinate_projection.hpp": "37d77b49c34e3d428b1c343f41432567ef5283f0f84027de9b97c6ee6a28bdd7",
+  "coordinate_reader.hpp": "43dfbb4299401308dd1b9b0aa1b4e8c07859545f854fcbfb9017563e901f7ca4",
+  "evidence/arm64_disassembly.txt": "95334f9269721ba320825f86e59338919c9a43a8a89ff00adafe471b02bacf48",
+  "evidence/filter_verification.json": "136d103d0f8a8914d1c33ce7065ea37cd1691d1c6a022aad51ffd862459b770a",
+  "evidence/ida_pseudocode.c.txt": "65ea827e2d06377fd0f7eabb052f57eeb0a2ad55b61c03a098e8b98e4f9b539f",
+  "evidence/projection_verification.json": "2d162e640ebb9678ca7cc96187286696e9babf41fd7130e3e8f70e803fc07455",
+  "evidence/reader_verification.json": "1599447a885554d8b0f43ad7c5d9099a539bdfca12793b709fa0ed7492cee957",
+  "evidence/verification_summary.json": "8b7ed792f7ad52167db68793a3e42a06cf57450b08d3680efa51e7f165109ca0",
+  "example.cpp": "9eb5599ef8a7d0c16ed927b7b95314789a1deb9639c6a5444950424c793fb3fb",
+  "verification/filter_runner.cpp": "129fe28f1a3d6439fb802958fa9d594f7f30ebbb7047d974f1aa8d42b0c88afa",
+  "verification/pipeline_test.cpp": "fbe6a474cb27d63e9ce315329f58fe83a29226af304305585e59e10d426bd2f6",
+  "verification/projection_runner.cpp": "5511bbeec9588ce3d3bc60f8590754569ea8c0bd7f4f2e10961809630ef0c1ed",
+  "verification/reader_runner.cpp": "901d553bc95a78e4704b15be3d992bc6ddd412a6e38dfdfa722ab435824ea806",
+  "verification/requirements.txt": "ce5d9382edbf8ec68df5b5c0e65f49a19a5f5e888123d6be3df2a44d572108d8",
+  "verification/run_verification.sh": "6ce67611c397b7d1713ec961674ab57eac38258448eb8e7f59c28f4f5b97cfef",
+  "verification/verify_filter.py": "2560bcfe2f8b9c85d3c30b24b10a6582952e1662adab1385b1b753839ae88aca",
+  "verification/verify_projection.py": "cda2eadf1df65092bdd05aaac2c30e0eca2646c0ebe4999e9b557d13a12a824c",
+  "verification/verify_reader.py": "0913d2a1f4ecb4ef4155a5d456eb43236f766be62038bb625238cc6d8f4bf34f"
+}

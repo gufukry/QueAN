@@ -1,0 +1,17 @@
+{
+  "sample_sha256": "505f0048dd0dc52d4105dc952e353de8b9a0e7611242021694e9716ed4f4e784",
+  "cases": 546,
+  "failed": [],
+  "comparison": "byte-exact output, mesh cache semantic fields, and ordered read(address,size) traces",
+  "entries": [
+    "0x262230",
+    "0x261DB0",
+    "0x260D4C",
+    "0x262CAC",
+    "0x261F4C"
+  ],
+  "substitutions": [
+    "fixture-only ioctl",
+    "STL mesh cache insertion/erase"
+  ]
+}

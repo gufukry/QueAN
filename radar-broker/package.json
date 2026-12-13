@@ -1,0 +1,18 @@
+{
+  "name": "titan-radar-broker",
+  "version": "0.1.0",
+  "description": "WebSocket broker for Titan radar: routes binary frames from host (ELF) to viewers (browser).",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node token-regression.js && node radar-transform.test.js && node static-assets.test.js && node map-assets.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

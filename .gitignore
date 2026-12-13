@@ -1,0 +1,28 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+.cxx/
+captures/
+.externalNativeBuild/
+
+# Local machine configuration (contains absolute SDK paths)
+local.properties
+
+# Release signing material
+signing.properties
+*.jks
+*.keystore
+
+# Prebuilt archive copy of the LAN broker
+radar-broker.zip
+
+# Node dependencies for the LAN broker
+radar-broker/node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

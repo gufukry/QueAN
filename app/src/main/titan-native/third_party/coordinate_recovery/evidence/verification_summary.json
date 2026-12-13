@@ -1,0 +1,18 @@
+{
+  "sample_sha256": "505f0048dd0dc52d4105dc952e353de8b9a0e7611242021694e9716ed4f4e784",
+  "original_arm64_differential_cases": 3274,
+  "failed": 0,
+  "filter_cases": 584,
+  "reader_cases": 546,
+  "projection_cases": 2144,
+  "pipeline_synthetic_integration": "passed",
+  "final_packaged_verification_script": "passed",
+  "cpp_standard": "C++17",
+  "compiler": "Apple clang++",
+  "compile_options": [
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "real_game_snapshot_validation": false
+}

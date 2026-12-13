@@ -1,0 +1,12 @@
+{
+  "sample_sha256": "505f0048dd0dc52d4105dc952e353de8b9a0e7611242021694e9716ed4f4e784",
+  "cases": 584,
+  "failed": [],
+  "comparison": "byte-exact entity records and all semantic cache fields",
+  "entry": "0x25FC4C",
+  "substitutions": [
+    "libc hypotf",
+    "memset",
+    "STL node allocation/insertion/erase/deallocation"
+  ]
+}

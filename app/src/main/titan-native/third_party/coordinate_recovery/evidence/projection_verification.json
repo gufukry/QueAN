@@ -1,0 +1,20 @@
+{
+  "sample_sha256": "505f0048dd0dc52d4105dc952e353de8b9a0e7611242021694e9716ed4f4e784",
+  "cases": 2144,
+  "counts": {
+    "0": 712,
+    "1": 705,
+    "2": 727
+  },
+  "failed": 0,
+  "failures": [],
+  "nan_payload_only_cases": 0,
+  "comparison": "byte-exact finite results and branch outcomes; NaN payload/sign classified only",
+  "entrypoints": {
+    "project_with_w": "0x25C058..0x25C0AC",
+    "clip_w": "0x25D3D0..0x25D400",
+    "entity_projection": "0x25D3D0..0x25D6B4"
+  },
+  "substitutions": [],
+  "scope": "Entity stage starts after position/flag validation; self-distance branch disabled; no drawing executed"
+}

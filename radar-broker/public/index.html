@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fc">
+  <meta name="description" content="白细胞实时坐标雷达">
+  <title>白细胞 · 细胞雷达</title>
+  <link rel="stylesheet" href="/styles.css?v=20260904-soft-entry">
+</head>
+<body>
+  <div id="joinView" class="join-view">
+    <div class="join-layout">
+      <section class="join-card" aria-label="进入观察房间">
+        <div class="join-card-head"><span>01 / ACCESS</span><strong>进入观察席</strong></div>
+        <label class="field-caption" for="roomInput">六位房间号</label>
+        <input id="roomInput" class="room-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="观察房间号">
+        <input id="serverInput" class="server-input" spellcheck="false" aria-label="雷达服务器">
+        <button id="connectBtn" class="join-btn" type="button"><span>进入细胞视图</span><b>↗</b></button>
+        <div id="joinError" class="join-error" role="alert"></div>
+        <div class="join-note"><span class="status-pip"></span>输入房间号即可开始观察</div>
+      </section>
+    </div>
+    <div class="login-footer"><span>WBC RADAR</span><b>QUIETLY KEEPING THE FIELD IN VIEW</b></div>
+  </div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="app-logo small" aria-hidden="true"><i></i></span>
+        <span class="brand-mark">WBC</span><i></i><strong>细胞雷达</strong>
+      </div>
+      <div id="statusBar" class="status-strip disconnected"><span id="statusDot" class="dot"></span><span id="statusText">未连接</span><span id="frameText">0 fps</span></div>
+      <button class="panel-toggle" id="panelBtn" type="button" title="打开雷达设置" aria-label="打开雷达设置" aria-controls="settingsPanel"><span>控制台</span><i></i><i></i></button>
+    </header>
+
+    <div class="workbench">
+      <aside class="telemetry-rail" aria-label="雷达遥测">
+        <div class="rail-section rail-identity"><span class="rail-code">LIVE / ROOM</span><strong id="roomBadge">未连接</strong><small>六位观察通道</small></div>
+        <div class="rail-section rail-map"><span class="rail-code">CURRENT FIELD</span><strong id="mapName">等待地图</strong><small>当前战术区域</small></div>
+        <div class="rail-metrics">
+          <div><span>刷新</span><strong id="webFps">60</strong><small>FPS</small></div>
+          <div><span>场上</span><strong id="playerCount">0/10</strong><small>CELLS</small></div>
+          <div><span>观察</span><strong id="viewerCount">0</strong><small>VIEWERS</small></div>
+          <div><span>模式</span><strong id="modeText">标准</strong><small>VIEW</small></div>
+        </div>
+        <div class="metric-hidden"><strong id="scaleText">50</strong><strong id="sizeText">100</strong></div>
+        <div class="rail-section rail-legend"><span class="rail-code">SIGNAL LEGEND</span><div><span><i class="legend-dot self"></i>当前视角</span><span><i class="legend-dot ally"></i>协同目标</span><span><i class="legend-dot enemy"></i>异常目标</span></div></div>
+        <div class="rail-tip"><kbd>R</kbd><span>旋转地图</span><kbd>ESC</kbd><span>关闭控制台</span></div>
+      </aside>
+
+      <section class="radar-stage map-area" aria-label="细胞雷达显示区">
+        <div class="stage-header"><div><span>LIVE FIELD</span><strong>实时坐标视图</strong></div><p>所有状态都在这里平稳同步</p></div>
+        <div class="map-frame">
+          <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+          <div class="map-scanline"></div><canvas id="radar" width="614" height="614"></canvas>
+        </div>
+        <div class="stage-footer"><span>WBC / LIVE OBSERVATION</span><b>CONNECTED FIELD</b></div>
+      </section>
+    </div>
+
+    <div id="spikePanel" class="spike-panel hidden">
+      <img class="optional-image" src="/world/spike.png" alt=""><div><small>目标倒计时</small><strong class="spike-time">0</strong></div>
+      <div class="spike-meta"><span class="spike-status">无法拆除</span><span class="spike-bar"><i></i></span></div>
+    </div>
+
+    <aside class="panel settings-panel" id="settingsPanel" aria-label="雷达设置">
+      <div class="panel-header"><div><span>CONTROL / 02</span><strong>雷达控制台</strong></div><button class="panel-close" id="closePanelBtn" type="button">返回地图</button></div>
+      <section class="section">
+        <div class="section-title"><span>01</span>数据连接</div>
+        <label class="server-row"><span>雷达服务器</span><input id="serverInputMirror" class="server-input mirror" spellcheck="false" aria-label="雷达服务器地址"></label>
+        <button id="disconnectBtn" class="side-btn danger" type="button">断开雷达</button>
+      </section>
+      <section class="section">
+        <div class="section-title"><span>02</span>图层显示</div>
+        <div class="option-row"><label for="showLabels">角色名称</label><label class="toggle"><input id="showLabels" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showHealth">生命值</label><label class="toggle"><input id="showHealth" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showArmor">护甲值</label><label class="toggle"><input id="showArmor" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showWeapon">装备名称</label><label class="toggle"><input id="showWeapon" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showFov">视野方向</label><label class="toggle"><input id="showFov" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showGrid">坐标网格</label><label class="toggle"><input id="showGrid" type="checkbox"><span class="track"></span></label></div>
+      </section>
+      <section class="section">
+        <div class="section-title"><span>03</span>视野控制</div>
+        <div class="option-row"><label for="lockOwnCenter">居中显示</label><label class="toggle"><input id="lockOwnCenter" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="syncOwnHeading">跟随朝向</label><label class="toggle"><input id="syncOwnHeading" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="side-selector"><button class="side-btn active-def" id="sideDefBtn" type="button" aria-pressed="true">我方细胞</button><button class="side-btn" id="sideAtkBtn" type="button" aria-pressed="false">对方细胞</button></div>
+        <div class="follow-info">点击我方名单中的队友可切换跟随目标，再次点击返回自己。</div>
+      </section>
+      <section class="section">
+        <div class="section-title"><span>04</span>目标追踪</div>
+        <div class="option-row"><label for="showSpikePos">目标位置</label><label class="toggle"><input id="showSpikePos" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showSpikeTimer">倒计时</label><label class="toggle"><input id="showSpikeTimer" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="option-row"><label for="showSpikeCarrier">携带者标记</label><label class="toggle"><input id="showSpikeCarrier" type="checkbox" checked><span class="track"></span></label></div>
+      </section>
+      <section class="section">
+        <div class="section-title"><span>05</span>画面调整</div>
+        <label class="slider-row"><span class="slider-label"><span>地图缩放</span><span id="mapScaleValue" class="slider-value">100%</span></span><input id="mapScale" type="range" min="50" max="200" value="100" step="5"></label>
+        <label class="slider-row"><span class="slider-label"><span>细胞图标</span><span id="iconSizeValue" class="slider-value">24</span></span><input id="iconSize" type="range" min="14" max="40" value="24" step="1"></label>
+        <label class="slider-row"><span class="slider-label"><span>视野范围</span><span id="fovRadiusValue" class="slider-value">35</span></span><input id="fovRadiusSlider" type="range" min="15" max="80" value="35" step="1"></label>
+        <div class="option-row"><label for="mapRotationBtn">地图旋转 <span class="shortcut">R 键</span></label><button id="mapRotationBtn" class="side-btn rotation-btn" type="button"><span id="mapRotationGlyph">↑</span><span id="mapRotationValue">0°</span></button></div>
+      </section>
+      <section class="section">
+        <div class="section-title"><span>06</span>界面主题</div>
+        <div class="side-selector"><button class="side-btn active-def" id="themeDarkBtn" type="button">深色模式</button><button class="side-btn" id="themeLightBtn" type="button">浅色模式</button></div>
+      </section>
+      <section class="section roster-section"><div class="section-title"><span>07</span>细胞名单</div><div class="roster" id="roster"></div></section>
+    </aside>
+  </main>
+
+  <script src="/radar-transform.js?v=20261011-reference1" defer></script>
+  <script>
+    document.querySelectorAll('img.optional-image').forEach((image) => {
+      image.addEventListener('error', () => image.remove(), { once: true });
+    });
+  </script>
+  <script src="/app.js?v=20261011-reference1" defer></script>
+</body>
+</html>
