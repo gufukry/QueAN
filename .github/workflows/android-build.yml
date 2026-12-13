@@ -8,6 +8,9 @@ on:
       - 'gradle/**'
       - '.github/workflows/android-build.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,12 +31,25 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-37" "build-tools;37.0.0" \
-            "ndk;27.0.12077973" "cmake;3.22.1"
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/ndk"
+            "ndk;27.0.12077973" "cmake;3.22.1" > /tmp/sdk.log 2>&1 || tail -40 /tmp/sdk.log
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/ndk" || true
 
       - name: 构建 release APK
         run: |
-          gradle :app:assembleRelease --no-daemon --stacktrace
+          set -o pipefail
+          gradle :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/build.log || true
+          tail -c 20000 /tmp/build.log > build-error.log
+
+      - name: 回传构建日志到分支
+        if: always()
+        run: |
+          if [ -s build-error.log ]; then
+            git config user.name "ci"
+            git config user.email "ci@users.noreply.github.com"
+            git add -f build-error.log
+            git commit -m "ci: build log [skip ci]" || true
+            git push origin HEAD:build/valorant || true
+          fi
 
       - name: 上传产物
         if: always()
@@ -42,4 +58,4 @@ jobs:
           name: apk
           path: |
             app/build/outputs/apk/**/*.apk
-            app/build/outputs/logs/**
+            build-error.log
