@@ -23,11 +23,13 @@ jobs:
         with:
           gradle-version: '9.9.4'
 
-      - name: 安装 NDK
+      - name: 安装 SDK 平台与 NDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.0.12077973" "cmake;3.22.1" > /dev/null
-          echo "NDK 安装完成"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37" "build-tools;37.0.0" \
+            "ndk;27.0.12077973" "cmake;3.22.1"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/ndk"
 
       - name: 构建 release APK
         run: |
